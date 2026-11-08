@@ -2,12 +2,16 @@ import { Component } from '@angular/core';
 import {Account} from '../../models/account.model';
 import {AccountService} from '../../services/account-service';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import { ChartDataset } from 'chart.js';
+import { AccountBalance } from '../../models/chart-data.model';
+import { ChartView, CHART_COLORS } from '../chart-view/chart-view';
 
 @Component({
   selector: 'app-accounts',
   imports: [
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    ChartView,
   ],
   templateUrl: './accounts.html',
   styleUrl: './accounts.css',
@@ -20,11 +24,14 @@ export class Accounts {
 
   currentAccount: Account = {
     user:{id : 1},
-    name: ' ',
-    accountType: ' ',
-    currency: ' ',
+    name: '',
+    accountType: '',
+    currency: 'TND',
     initialBalance: 0
   };
+
+  balanceLabels: string[] = [];
+  balanceDatasets: ChartDataset[] = [];
 
   constructor(private accountService: AccountService) {
   }
@@ -37,6 +44,7 @@ export class Accounts {
     this.accountService.getMyAccounts().subscribe({
       next: (data: Account[]) => {
         this.accounts = data;
+        this.loadBalances();
         console.log('Data from database', this.accounts);
       },
       error: (err) => {
@@ -77,10 +85,13 @@ export class Accounts {
     }
   }
 
-  deleteAccount(id: number | undefined){
-    if(id && confirm('Are you sure you want to delete this account?')) {
+  deleteAccount(id: number | undefined) {
+    if (id && confirm('Are you sure you want to delete this account?')) {
       this.accountService.deleteAccount(id).subscribe({
-        next: () => this.loadAccounts()
+        next: () => this.loadAccounts(),
+        error: (err) => alert(err.status === 409
+          ? 'This account still has transactions. Delete them first.'
+          : 'Could not delete the account.')
       });
     }
   }
@@ -88,10 +99,24 @@ export class Accounts {
   resetForm(){
     this.currentAccount = {
       user: {id : 1},
-      name: ' ',
-      accountType: ' ',
-      currency: ' ',
+      name: '',
+      accountType: '',
+      currency: 'TND',
       initialBalance: 0
     }
+  }
+
+  loadBalances() {
+    this.accountService.getBalances().subscribe({
+      next: (data: AccountBalance[]) => {
+        this.balanceLabels = data.map(a => `${a.name} (${a.currency})`);
+        this.balanceDatasets = [{
+          label: 'Current balance',
+          data: data.map(a => a.balance),
+          backgroundColor: CHART_COLORS
+        }];
+      },
+      error: (err) => console.error('Error fetching balances:', err)
+    });
   }
 }

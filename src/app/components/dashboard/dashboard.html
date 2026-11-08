@@ -48,4 +48,27 @@
     </div>
 
   </div>
+  <div class="row g-4 mb-4">
+    @if (summaryLabels.length > 0) {
+      <div class="col-lg-6">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h5 class="card-title">Income vs expenses</h5>
+            <app-chart-view [type]="'bar'" [labels]="summaryLabels" [datasets]="summaryDatasets"></app-chart-view>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (expenseLabels.length > 0) {
+      <div class="col-lg-6">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h5 class="card-title">Expenses by category</h5>
+            <app-chart-view [type]="'doughnut'" [labels]="expenseLabels" [datasets]="expenseDatasets"></app-chart-view>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
 </div>

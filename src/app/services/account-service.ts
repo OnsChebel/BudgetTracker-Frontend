@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {Account} from '../models/account.model';
+import { AccountBalance } from '../models/chart-data.model';
 
 @Injectable({
   providedIn: 'root',
@@ -29,6 +30,10 @@ export class AccountService {
 
   getTotalBalance(): Observable<number> {
     return this.http.get<number>(`${this.apiUrl}/total-balance`);
+  }
+
+  getBalances(): Observable<AccountBalance[]> {
+    return this.http.get<AccountBalance[]>(`${this.apiUrl}/balances`);
   }
 
 }

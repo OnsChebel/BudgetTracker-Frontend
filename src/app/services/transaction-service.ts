@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {Transaction} from '../models/transaction.model';
+import { CategoryTotal } from '../models/chart-data.model';
 
 @Injectable({
   providedIn: 'root',
@@ -33,6 +34,10 @@ export class TransactionService {
 
   getTotalExpenses(): Observable<number> {
     return this.http.get<number>(`${this.apiUrl}/total-expense`);
+  }
+
+  getSummaryByCategory(): Observable<CategoryTotal[]> {
+    return this.http.get<CategoryTotal[]>(`${this.apiUrl}/summary-by-category`);
   }
 
 }

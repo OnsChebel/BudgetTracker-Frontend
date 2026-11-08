@@ -36,6 +36,17 @@
 
   <div class="card shadow-sm">
     <div class="card-body p-0">
+      @if (categories.length > 0) {
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="card-title">
+              Income vs expenses by category
+              <span class="badge bg-secondary ms-2">{{ categories.length }} categories</span>
+            </h5>
+            <app-chart-view [type]="'bar'" [labels]="categoryLabels" [datasets]="categoryDatasets"></app-chart-view>
+          </div>
+        </div>
+      }
       <table class="table table-hover mb-0">
         <thead class="table-light">
         <tr>

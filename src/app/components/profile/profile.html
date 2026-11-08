@@ -24,7 +24,8 @@
           </div>
           <div class="col-md-6">
             <label class="form-label text-muted small fw-bold">Email Address</label>
-            <input type="email" class="form-control" name="email" [(ngModel)]="user.email" required>
+            <input type="email" class="form-control bg-light" name="email" [(ngModel)]="user.email" disabled>
+            <div class="form-text" style="font-size: 0.75rem;">Email cannot be changed.</div>
           </div>
         </div>
 

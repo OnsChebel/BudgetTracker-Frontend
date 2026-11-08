@@ -41,7 +41,13 @@ export class Signup {
       },
       error: (err) => {
         this.isLoading = false;
-        this.errorMessage = "Failed to create account. That email or username might already be in use.";
+        if (err.status === 409) {
+          this.errorMessage = 'That email or username is already in use.';
+        } else if (err.status === 400) {
+          this.errorMessage = 'Please fill all fields. Password must be at least 8 characters.';
+        } else {
+          this.errorMessage = 'Server error. Please try again later.';
+        }
         console.error(err);
       }
     });

@@ -20,7 +20,7 @@
               <select class="form-select" name="cat" [(ngModel)]="currentBudget.category.id" required>
                 <option [ngValue]="0" disabled>Select Category...</option>
                 @for (cat of categories; track cat.id) {
-                  <option [value]="cat.id">{{ cat.icon }} {{ cat.name }}</option>
+                  <option [ngValue]="cat.id">{{ cat.icon }} {{ cat.name }}</option>
                 }
               </select>
             </div>

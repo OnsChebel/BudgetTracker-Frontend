@@ -25,7 +25,11 @@
 
             <div class="col-md-6">
               <label class="form-label">Currency</label>
-              <input type="text" class="form-control" name="currency" [(ngModel)]="currentAccount.currency" placeholder="e.g. Euro">
+              <select class="form-select" name="currency" [(ngModel)]="currentAccount.currency" required>
+                <option value="EUR">EUR</option>
+                <option value="USD">USD</option>
+                <option value="TND">TND</option>
+              </select>
             </div>
 
             <div class="col-md-6">
@@ -46,6 +50,14 @@
 
   <div class="card shadow-sm">
     <div class="card-body p-0">
+      @if (accounts.length > 0) {
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Balance by account</h5>
+            <app-chart-view [type]="'bar'" [labels]="balanceLabels" [datasets]="balanceDatasets"></app-chart-view>
+          </div>
+        </div>
+      }
       <table class="table table-hover mb-0">
         <thead class="table-light">
         <tr>
